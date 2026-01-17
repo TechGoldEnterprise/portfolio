@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechGold • Core</title>
+  
+  <!-- ✅ Tailwind via CDN (no install needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          animation: {
+            glitch: 'glitch 0.3s infinite',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    @layer utilities {
+      @keyframes glitch {
+        0% { clip-path: polygon(0% 0%, 100% 0%, 100% 5%, 0% 5%); }
+        50% { clip-path: polygon(0% 95%, 100% 95%, 100% 100%, 0% 100%); }
+        100% { clip-path: polygon(0% 0%, 100% 0%, 100% 5%, 0% 5%); }
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-white">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
